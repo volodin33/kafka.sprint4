@@ -1,0 +1,23 @@
+rules:
+  - pattern: 'kafka.connect<type=connector-metrics, connector=([^,]+)><>status: (.*)'
+    name: spf4_connector_state
+    value: 1
+    labels:
+      connector: '$1'
+      state: '$2'
+    type: GAUGE
+  - pattern: 'kafka.connect<type=connector-task-metrics, connector=([^,]+), task=([^>]+)><>status: (.*)'
+    name: spf4_task_state
+    value: 1
+    labels:
+      connector: '$1'
+      task: '$2'
+      state: '$3'
+    type: GAUGE
+  - pattern: 'kafka.connect<type=source-task-metrics, connector=([^,]+), task=([^>]+)><>source-record-write-total: (.*)'
+    name: spf4_source_records_written_total
+    value: '$3'
+    labels:
+      connector: '$1'
+      task: '$2'
+    type: COUNTER
